@@ -342,7 +342,13 @@
         <div class="field"><label for="f-message">Tell us what is going on</label>
           <textarea id="f-message" name="message"
             placeholder="Roughly how big is the pool? Screened or open? Is it green right now? Anything making noise?"></textarea></div>
-        <button class="btn btn-call" type="submit" data-cta="form-submit">Send my details</button>
+        <!-- Honeypot. Hidden from people, irresistible to bots. Do not remove. -->
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Website</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn btn-call" type="submit" id="quoteSubmit"
+                data-cta="form-submit">Send my details</button>
         <p class="form-note" id="formMsg" hidden></p>
         <p class="form-note">Prefer to talk? Call or text
           <a href="tel:+14076876710">(407) 687-6710</a>.</p>

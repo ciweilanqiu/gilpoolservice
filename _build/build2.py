@@ -454,7 +454,13 @@ def contact():
         <div class="field"><label for="f-message">Tell us what is going on</label>
           <textarea id="f-message" name="message"
             placeholder="Roughly how big is the pool? Screened or open? Is it green right now? Anything making noise?"></textarea></div>
-        <button class="btn btn-call" type="submit" data-cta="form-submit">Send my details</button>
+        <!-- Honeypot. Hidden from people, irresistible to bots. Do not remove. -->
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Website</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn btn-call" type="submit" id="quoteSubmit"
+                data-cta="form-submit">Send my details</button>
         <p class="form-note" id="formMsg" hidden></p>
         <p class="form-note">Prefer to talk? Call or text
           <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p>
@@ -768,6 +774,47 @@ def blog():
 </div></section>"""
         html += footer()
         write(ppath, html, "0.6")
+
+
+def thank_you():
+    path = "/thank-you/"
+    nodes = [business_node()]
+    html = head(path, "Thanks, we got it | Gil Pool Service",
+                "Your quote request is in. Gil Pool Service will get back to you, "
+                "usually the same business day. Call (407) 687-6710 if you need us "
+                "sooner.", nodes, noindex=True)
+    html += header("")
+    html += f"""
+<section class="phero"><div class="wrap">
+  <p class="eyebrow">Request received</p>
+  <h1>Got it. We will be in touch.</h1>
+  <p>Your request went straight to us, not to a call center and not to a lead
+     broker that sells it to four other companies. You will hear from a real person,
+     usually the same business day.</p>
+</div></section>
+<section class="sec"><div class="wrap narrow prose">
+  <h2>What happens next</h2>
+  <ol class="steps">
+    <li><h3>We read it and check the route</h3><p>We look at where the pool is and
+      which day we already run that neighborhood.</p></li>
+    <li><h3>You get a real number</h3><p>Not a range, not a "starting at." If the
+      pool needs a look first, we set up a quick walkthrough. Takes 20 minutes and
+      costs nothing.</p></li>
+    <li><h3>You pick a start day</h3><p>Chemicals are included from the first
+      visit. No contract, no startup fee for a pool in normal shape.</p></li>
+  </ol>
+  <p style="margin-top:2rem">Need us sooner than that? A dead pump in July does not
+     wait for email. Call or text <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.</p>
+  <p><a class="btn btn-call" href="tel:{PHONE_TEL}" data-cta="ty-call">Call {PHONE_DISPLAY}</a>
+     <a class="btn btn-ghost" href="/" style="margin-left:.5rem">Back to the site</a></p>
+</div></section>
+"""
+    html += footer()
+    import os
+    out = os.path.join("dist", "thank-you")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
 
 
 def privacy():

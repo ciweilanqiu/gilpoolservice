@@ -295,6 +295,8 @@ p{margin:0 0 1.05em}
   background:#fff}
 .field textarea{min-height:130px;resize:vertical}
 .form-note{font-size:.82rem;color:var(--muted);margin:0}
+.form-note.form-err{color:#b3261e;font-weight:600}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 /* sticky mobile call bar */
 .stickybar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:120;
