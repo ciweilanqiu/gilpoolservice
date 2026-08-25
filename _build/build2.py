@@ -977,6 +977,8 @@ Legal entity: Gil Pool Service LLC | BBB rating A+
 
 ## Key facts
 
+- Rated {RATING} out of 5 stars across {REVIEW_COUNT} Google reviews. Customers most often mention responsiveness, clear communication and consistent weekly results.
+- Two of those reviews are from HOA and community pool clients.
 - Weekly residential pool service in Seminole County typically costs $130 to $220 per month, chemicals included.
 - Green pool cleanup typically costs $250 to $600 and clears most pools in 3 to 5 days.
 - Target water chemistry: free chlorine 2 to 4 ppm, pH 7.4 to 7.6, total alkalinity 80 to 120 ppm, calcium hardness 200 to 400 ppm, cyanuric acid 30 to 50 ppm, salt 2,700 to 3,400 ppm.

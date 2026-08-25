@@ -16,6 +16,40 @@ LAT = 28.6700
 LNG = -81.2081
 FOUNDED = "2023-05-19"
 LOGO = SITE + "/assets/img/gil-pool-service-logo.png"
+
+# ---------------------------------------------------------------- reviews
+# Pulled from the Google Business Profile. Update RATING/REVIEW_COUNT whenever
+# they move. Never publish numbers that are not on the live Google profile.
+GOOGLE_URL = "https://www.google.com/maps?cid=2521639208076497367"
+GOOGLE_WRITE_URL = "https://www.google.com/maps?cid=2521639208076497367"
+RATING = "5.0"
+REVIEW_COUNT = "29"
+
+REVIEWS = [
+    ("Melissa V.", "6 months ago",
+     "Louis and his team absolutely knock it out of the park. Our community pool "
+     "is absolutely beautiful at all times, honestly the best it has ever looked. "
+     "Keep it up!"),
+    ("Rory P.", "a year ago",
+     "Gil Pool Service are awesome. Do not go to the big companies. Gil Pool "
+     "Service gives you great service and they communicate every step of the way. "
+     "They are the best."),
+    ("Jennifer T.", "a year ago",
+     "We recently moved into a new home with a pool that we were unfamiliar with "
+     "how to use. Louis has been so helpful in making sure the pool is running the "
+     "way it needs to run, keeping it beautiful, and responding promptly to any "
+     "questions I have."),
+    ("Chris C.", "11 months ago",
+     "We needed a change from our previous service and they have been incredible. "
+     "Consultative, informative, transparent, and delivering great results within a "
+     "short amount of time."),
+    ("Jorge G.", "a year ago",
+     "For years I have had various pool services and you are the most responsive "
+     "company I have ever had. Highly recommend them for anyone looking for "
+     "top notch pool service."),
+    ("Stephanie L.", "a year ago",
+     "Amazing service and pricing. My pool looks the best it has in 20 years."),
+]
 OG = SITE + "/assets/img/og-gil-pool-service.png"
 
 # ---------------------------------------------------------------- service area
@@ -67,7 +101,31 @@ PAGES = []  # (path, lastmod_priority) collected by write()
 
 
 # ---------------------------------------------------------------- JSON-LD bits
-def business_node():
+def rating_node():
+    """Only ever attached to pages that visibly display the reviews."""
+    return {"@type": "AggregateRating", "ratingValue": RATING,
+            "reviewCount": REVIEW_COUNT, "bestRating": "5", "worstRating": "1"}
+
+
+def review_nodes():
+    return [{"@type": "Review",
+             "author": {"@type": "Person", "name": n},
+             "reviewRating": {"@type": "Rating", "ratingValue": "5",
+                              "bestRating": "5"},
+             "reviewBody": t,
+             "publisher": {"@type": "Organization", "name": "Google"}}
+            for n, _d, t in REVIEWS]
+
+
+def business_node(with_rating=False):
+    node = _business_node()
+    if with_rating:
+        node["aggregateRating"] = rating_node()
+        node["review"] = review_nodes()
+    return node
+
+
+def _business_node():
     return {
         "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
         "@id": SITE + "/#business",
@@ -120,11 +178,10 @@ def business_node():
                     "@type": "Service", "name": n, "description": d,
                     "url": "%s/services/%s/" % (SITE, s)}}
                 for s, n, d in SERVICES]},
-        # TODO(owner): once you have 5+ public Google reviews, uncomment aggregateRating
-        # in assets/schema-notes.md and paste it here. Never publish invented ratings.
         "sameAs": [
             "https://www.bbb.org/us/fl/oviedo/profile/pool-maintenance/gil-pool-service-llc-0733-235962886",
-            # TODO(owner): add Google Business Profile, Facebook, Instagram, Nextdoor URLs
+            GOOGLE_URL,
+            # TODO(owner): add Facebook, Instagram and Nextdoor URLs
         ],
     }
 

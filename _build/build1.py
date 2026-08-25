@@ -43,6 +43,27 @@ SERVICE_LOG = """<div class="log">
 </div>"""
 
 
+
+HOA_PROOF = f"""<section class="sec"><div class="wrap narrow">
+  <p class="eyebrow">From community pool clients</p>
+  <h2>Two of our {REVIEW_COUNT} Google reviews are HOA pools</h2>
+  <div class="rating-bar" style="margin-bottom:1.6rem">
+    <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+    <b>{RATING}</b><span>out of 5, based on {REVIEW_COUNT} Google reviews</span>
+    <a class="go" href="{GOOGLE_URL}" target="_blank" rel="noopener">Read them on Google &rarr;</a>
+  </div>
+  <div class="grid g2 reviews">
+    <article class="card review"><p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <blockquote>Louis and his team absolutely knock it out of the park. Our community
+      pool is absolutely beautiful at all times, honestly the best it has ever looked.</blockquote>
+      <p class="who"><b>Melissa V.</b><span>6 months ago &middot; Google</span></p></article>
+    <article class="card review"><p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <blockquote>We use Gil Pool Service for our community pool. Always responsive,
+      professional, and does great work. Highly recommended.</blockquote>
+      <p class="who"><b>Lori C.</b><span>11 months ago &middot; Google</span></p></article>
+  </div>
+</div></section>"""
+
 def wave(cls=""):
     return ('<svg class="wave %s" viewBox="0 0 1440 74" preserveAspectRatio="none" '
             'aria-hidden="true" focusable="false"><path d="M0,44 C160,74 300,10 480,26 '
@@ -78,7 +99,7 @@ def home():
          "your board or property manager can hand to an inspector. Commercial pools are held to "
          "Florida Department of Health standards, so the paperwork matters as much as the water."),
     ]
-    nodes = [business_node(), website_node(), faq_node(faqs)]
+    nodes = [business_node(with_rating=True), website_node(), faq_node(faqs)]
 
     svc_cards = "".join(
         f'<article class="card"><span class="card-num">0{i+1}</span>'
@@ -89,6 +110,18 @@ def home():
     areas = "".join(
         f'<li><a href="/service-areas/{a[0]}/">{a[1]}, FL<span>{a[3]}</span></a></li>'
         for a in AREAS)
+
+    rating_answer = answer(
+        f"Gil Pool Service holds a {RATING} star rating across {REVIEW_COUNT} Google "
+        "reviews. Customers most often mention responsiveness, clear communication "
+        "and consistent weekly results. Two of the reviews are from HOA and "
+        "community pool clients who switched from larger pool companies.")
+
+    review_cards = "".join(
+        f'<article class="card review"><p class="stars" aria-label="5 out of 5 stars">'
+        f'&#9733;&#9733;&#9733;&#9733;&#9733;</p><blockquote>{t}</blockquote>'
+        f'<p class="who"><b>{n}</b><span>{d} &middot; Google</span></p></article>'
+        for n, d, t in REVIEWS)
 
     html = head(
         "/",
@@ -111,6 +144,7 @@ def home():
         <a class="btn btn-ghost" href="/contact/" data-cta="hero-quote">Get a free quote</a>
       </div>
       <ul class="hero-trust">
+        <li>{RATING} stars &middot; {REVIEW_COUNT} Google reviews</li>
         <li>Family owned since 2023</li>
         <li>BBB rating A+</li>
         <li>No contract</li>
@@ -195,6 +229,27 @@ def home():
           another two seasons in it. Both of those are worth money to you.</p>
       </article>
     </div>
+  </div>
+</section>
+
+{wave()}
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">What customers say</p>
+      <h2>{RATING} stars across {REVIEW_COUNT} Google reviews</h2>
+      {rating_answer}
+    </div>
+    <div class="rating-bar">
+      <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <b>{RATING}</b>
+      <span>out of 5, based on {REVIEW_COUNT} Google reviews</span>
+      <a class="go" href="{GOOGLE_URL}" target="_blank" rel="noopener">Read them on Google &rarr;</a>
+    </div>
+    <div class="grid g3 reviews">{review_cards}</div>
+    <p class="sm" style="margin-top:1.4rem">Reviews shown are from the Gil Pool Service
+      Google Business Profile. <a href="{GOOGLE_URL}" target="_blank" rel="noopener">See all
+      {REVIEW_COUNT}</a>.</p>
   </div>
 </section>
 
@@ -672,7 +727,8 @@ reporting format so you are not chasing three different spreadsheets.</p>
         areas = ", ".join(
             f'<a href="/service-areas/{a[0]}/">{a[1]}</a>' for a in AREAS)
 
-        nodes = [business_node(),
+        hoa = slug == "commercial-hoa-pool-service"
+        nodes = [business_node(with_rating=hoa),
                  service_node(n, short, path),
                  breadcrumbs(trail),
                  faq_node(d["faqs"])]
@@ -690,6 +746,7 @@ reporting format so you are not chasing three different spreadsheets.</p>
   {answer(d['ans'])}
   {d['body']}
 </div></section>
+{HOA_PROOF if slug == "commercial-hoa-pool-service" else ""}
 {faq_html(d['faqs'])}
 <section class="sec sec-paper"><div class="wrap narrow">
   <h2>Where we provide {n.lower()}</h2>
