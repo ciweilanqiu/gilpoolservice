@@ -1,0 +1,83 @@
+# Render Blueprint for gilpoolservice.com
+# Put this file at the ROOT of the repo, next to index.html.
+#
+# Render does not read the _redirects file (that is Netlify and Cloudflare
+# format). This file does the same job in Render's format.
+#
+# You can also skip this file entirely and set everything in the Render
+# dashboard. See the deploy notes in README.md. This file just means the config
+# lives in the repo instead of only in the dashboard.
+
+services:
+  - type: web
+    name: gilpoolservice
+    runtime: static
+
+    # The site is plain HTML, so there is nothing to build and the files are
+    # already at the repo root.
+    buildCommand: echo "static site, no build step"
+    staticPublishPath: .
+
+    # Build a new version on every push to main.
+    autoDeploy: true
+
+    routes:
+      # ---- Old WordPress placeholder posts. These are indexed on the live
+      # site right now and are Latin filler text. Send them to the real blog.
+      - type: redirect
+        source: /veniam-dignissimos-culpa
+        destination: /blog/
+      - type: redirect
+        source: /veniam-dignissimos-culpa/
+        destination: /blog/
+      - type: redirect
+        source: /culpa-mollitia-perferendis-consequuntur
+        destination: /blog/
+      - type: redirect
+        source: /culpa-mollitia-perferendis-consequuntur/
+        destination: /blog/
+      - type: redirect
+        source: /gssimos-culpa-mollitia-perferendis-consequuntur
+        destination: /blog/
+      - type: redirect
+        source: /gssimos-culpa-mollitia-perferendis-consequuntur/
+        destination: /blog/
+
+      # ---- WordPress leftovers that bots and old links still hit
+      - type: redirect
+        source: /wp-admin/*
+        destination: /
+      - type: redirect
+        source: /wp-login.php
+        destination: /
+      - type: redirect
+        source: /feed/*
+        destination: /blog/
+      - type: redirect
+        source: /category/*
+        destination: /blog/
+      - type: redirect
+        source: /tag/*
+        destination: /blog/
+
+    headers:
+      # Hashed-forever assets. Long cache is safe because the filenames only
+      # change when you replace the file.
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+
+      # HTML should revalidate so edits go live immediately.
+      - path: /*.html
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains
