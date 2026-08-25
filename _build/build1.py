@@ -111,6 +111,9 @@ def home():
         f'<li><a href="/service-areas/{a[0]}/">{a[1]}, FL<span>{a[3]}</span></a></li>'
         for a in AREAS)
 
+    home_city_opts = "".join(f"<option>{a[1]}</option>" for a in AREAS)
+    home_svc_opts = "".join(f"<option>{n}</option>" for _s, n, _d in SERVICES)
+
     rating_answer = answer(
         f"Gil Pool Service holds a {RATING} star rating across {REVIEW_COUNT} Google "
         "reviews. Customers most often mention responsiveness, clear communication "
@@ -250,6 +253,53 @@ def home():
     <p class="sm" style="margin-top:1.4rem">Reviews shown are from the Gil Pool Service
       Google Business Profile. <a href="{GOOGLE_URL}" target="_blank" rel="noopener">See all
       {REVIEW_COUNT}</a>.</p>
+  </div>
+</section>
+
+<section class="sec sec-ink quoteband" id="quote">
+  <div class="wrap quoteband-in">
+    <div>
+      <p class="eyebrow">Free quote</p>
+      <h2>Tell us about the pool</h2>
+      <p class="lede">Takes about thirty seconds. You get a real number back, usually
+        the same day, from Louis or someone on his crew. Not a call center, and we do
+        not sell your details to four other companies.</p>
+      <ul class="hero-trust" style="margin-top:1.4rem">
+        <li>Free, no obligation</li>
+        <li>No follow up spam</li>
+        <li>Same day answer</li>
+      </ul>
+      <p class="sm" style="margin-top:1.4rem;color:#9dc2d8">Rather talk? Call or text
+        <a href="tel:{PHONE_TEL}" style="color:var(--aqua)">{PHONE_DISPLAY}</a>.
+        Fastest of all: text a photo of the pool and the equipment pad. Half the time
+        we can quote from that.</p>
+    </div>
+    <form class="form" id="quoteForm" novalidate>
+      <div class="row">
+        <div class="field"><label for="h-name">Name</label>
+          <input id="h-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="h-phone">Phone</label>
+          <input id="h-phone" name="phone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="h-city">City</label>
+          <select id="h-city" name="city">{home_city_opts}<option>Other</option></select></div>
+        <div class="field"><label for="h-service">What do you need</label>
+          <select id="h-service" name="service">{home_svc_opts}<option>Not sure yet</option></select></div>
+      </div>
+      <div class="field"><label for="h-email">Email <span style="text-transform:none;font-weight:400">(optional)</span></label>
+        <input id="h-email" name="email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="h-message">Anything we should know</label>
+        <textarea id="h-message" name="message" style="min-height:88px"
+          placeholder="Pool size, screened or open, is it green, anything making noise"></textarea></div>
+      <div class="hp" aria-hidden="true">
+        <label for="h-website">Website</label>
+        <input id="h-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button class="btn btn-call" type="submit" id="quoteSubmit"
+              data-cta="home-form-submit">Send my details</button>
+      <p class="form-note" id="formMsg" hidden></p>
+    </form>
   </div>
 </section>
 

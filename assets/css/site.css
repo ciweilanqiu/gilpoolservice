@@ -253,7 +253,7 @@ p{margin:0 0 1.05em}
 .faq div{padding:0 0 1.15rem}
 .faq div p{margin:0;color:#40596b}
 
-/* quote band */
+
 .band{background:linear-gradient(105deg,var(--deep),var(--mid));color:#fff;
   padding:clamp(2.4rem,5vw,3.6rem) 0}
 .band-in{display:flex;gap:2rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -261,6 +261,22 @@ p{margin:0 0 1.05em}
 .band p{margin:0;color:#cfe6f3;max-width:52ch}
 .band-cta{display:flex;gap:.7rem;flex-wrap:wrap}
 .band .btn-ghost{color:#fff}
+
+/* homepage quote band */
+.quoteband{background:linear-gradient(168deg,var(--ink) 0%,var(--deep) 60%,#0d3c63 100%);
+  position:relative;overflow:hidden}
+.quoteband::before{content:"";position:absolute;inset:-30%;
+  background:repeating-linear-gradient(112deg,rgba(140,230,255,.045) 0 2px,transparent 2px 30px),
+             radial-gradient(48% 46% at 88% 18%,rgba(31,182,238,.20),transparent 66%)}
+.quoteband>*{position:relative}
+.quoteband-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,3.4rem);
+  align-items:center}
+.quoteband h2{color:#fff}
+.quoteband .lede{color:#c5dbe9}
+.quoteband .form{background:rgba(255,255,255,.97)}
+.quoteband .form .btn{width:100%}
+
+@media(max-width:820px){.quoteband-in{grid-template-columns:1fr}}
 
 /* footer */
 .ftr{background:var(--ink);color:#9dc2d8;padding:3.2rem 0 1.4rem;font-size:.93rem}
